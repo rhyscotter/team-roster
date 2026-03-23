@@ -206,7 +206,7 @@
 
     .toolbar{
       display:grid;
-      grid-template-columns:1fr auto auto auto auto;
+      grid-template-columns:1fr auto auto auto auto auto;
       gap:12px;
       margin:18px 0 20px;
       animation:fadeUp .7s ease;
@@ -448,21 +448,6 @@
       margin-bottom:14px;
       position:relative;
       z-index:2;
-    }
-
-    .playerSelectWrap{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      color:var(--muted);
-      font-size:11px;
-    }
-
-    .playerCheck{
-      width:18px;
-      height:18px;
-      accent-color:#ffffff;
-      cursor:pointer;
     }
 
     .playerArrow{
@@ -952,8 +937,8 @@
         _id: norm(team?._id || team?.id || team?.teamId),
         teamId: norm(team?.teamId || team?._id || team?.id),
         title:
-          norm(team?.teamName) ||
           norm(team?.title) ||
+          norm(team?.teamName) ||
           norm(team?.name) ||
           "Untitled Team",
         ageGroup: norm(team?.ageGroup || team?.age || team?.group || ""),
@@ -983,25 +968,24 @@
     }
 
     function mapPlayer(player){
-      const fullName =
-        norm(player?.playerName) ||
-        norm(player?.fullName) ||
-        norm(`${player?.firstName || ""} ${player?.lastName || ""}`) ||
-        norm(player?.name) ||
-        "Unnamed Player";
-
       const teamIds = readMultiRefIds(player?.teamId);
 
       return {
         _id: norm(player?._id || player?.id || player?.playerId),
         playerId: norm(player?.playerId || player?._id || player?.id),
-        name: fullName,
+        name:
+          norm(player?.title) ||
+          norm(player?.playerName) ||
+          norm(player?.fullName) ||
+          norm(`${player?.firstName || ""} ${player?.lastName || ""}`) ||
+          norm(player?.name) ||
+          "Unnamed Player",
+        clubSlug: norm(player?.clubSlug || ""),
         teamId: teamIds[0] || "",
         teamIds,
         jersey: norm(player?.jerseyNumber || player?.number || ""),
         position: norm(player?.position || ""),
         birthYear: norm(player?.birthYear || player?.gradYear || ""),
-        clubSlug: norm(player?.clubSlug || ""),
         raw: player || {}
       };
     }
@@ -1067,7 +1051,7 @@
         ].filter(Boolean);
 
         return `
-          <article class="playerCard" data-player-id="${escapeHtml(player.playerId)}">
+          <article class="playerCard" data-player-id="${escapeHtml(player.playerId || player._id)}">
             <div class="playerTop">
               <div></div>
               <div class="playerArrow">→</div>
@@ -1145,7 +1129,7 @@
         type: "REQUEST_AVAILABLE_PLAYERS",
         clubSlug: state.clubSlug || "",
         teamId: state.team?.teamId || "",
-        rosterPlayerIds: state.players.map(p => p.playerId || p._id).filter(Boolean)
+        rosterPlayerIds: state.players.map(p => p._id).filter(Boolean)
       }, "*");
     }
 
@@ -1179,7 +1163,7 @@
       }
 
       els.candidateList.innerHTML = state.filteredAvailablePlayers.map(player => {
-        const id = player.playerId || player._id || "";
+        const id = player._id || player.playerId || "";
         const checked = state.selectedAvailableIds.has(id) ? "checked" : "";
 
         const meta = [
@@ -1283,7 +1267,7 @@
 
         els.pageTitle.textContent = teamTitle;
         els.pageSub.textContent = `Select a player to open the player info page for ${coachName}.`;
-
+        state.candidatesLoaded = false;
         renderPlayers();
         return;
       }
@@ -1291,7 +1275,7 @@
       if (data.type === "AVAILABLE_PLAYERS_DATA") {
         state.availablePlayers = uniqueById((data.players || []).map(mapPlayer)).filter(p => {
           const currentTeamId = state.team?.teamId || "";
-          const inCurrentRoster = state.players.some(r => (r.playerId || r._id) === (p.playerId || p._id));
+          const inCurrentRoster = state.players.some(r => (r._id) === (p._id));
           const alreadyOnTeam = p.teamIds.includes(currentTeamId);
           return !inCurrentRoster && !alreadyOnTeam;
         });
