@@ -23,6 +23,8 @@
       --radius:22px;
       --shadow:0 20px 70px rgba(0,0,0,.45);
       --shadow2:0 10px 28px rgba(0,0,0,.28);
+      --danger:#ff5b6e;
+      --success:#49d18d;
     }
 
     *{
@@ -204,7 +206,7 @@
 
     .toolbar{
       display:grid;
-      grid-template-columns:1fr auto auto auto;
+      grid-template-columns:1fr auto auto auto auto;
       gap:12px;
       margin:18px 0 20px;
       animation:fadeUp .7s ease;
@@ -302,6 +304,17 @@
       transform:translateY(-1px);
       border-color:rgba(255,255,255,.18);
       box-shadow:0 14px 30px rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.02) inset;
+    }
+
+    .ghostBtn.accent{
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04)),
+        linear-gradient(135deg, rgba(123,46,255,.18), rgba(178,102,255,.10));
+      box-shadow:0 10px 28px rgba(0,0,0,.28), 0 0 18px var(--clubGlow);
+    }
+
+    .ghostBtn.success{
+      border-color:rgba(73,209,141,.25);
     }
 
     .sectionCard{
@@ -430,11 +443,26 @@
     .playerTop{
       display:flex;
       align-items:flex-start;
-      justify-content:flex-end;
+      justify-content:space-between;
       gap:12px;
       margin-bottom:14px;
       position:relative;
       z-index:2;
+    }
+
+    .playerSelectWrap{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      color:var(--muted);
+      font-size:11px;
+    }
+
+    .playerCheck{
+      width:18px;
+      height:18px;
+      accent-color:#ffffff;
+      cursor:pointer;
     }
 
     .playerArrow{
@@ -522,6 +550,195 @@
       text-transform:uppercase;
     }
 
+    .drawerOverlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.58);
+      backdrop-filter:blur(4px);
+      z-index:30;
+      display:none;
+      animation:fadeIn .18s ease;
+    }
+
+    .drawerOverlay.open{
+      display:block;
+    }
+
+    .drawer{
+      position:fixed;
+      top:0;
+      right:0;
+      width:min(520px, 94vw);
+      height:100vh;
+      z-index:31;
+      background:
+        linear-gradient(180deg, rgba(10,10,10,.98), rgba(5,5,5,.98)),
+        radial-gradient(600px 240px at 100% 0%, var(--clubGlow), transparent 55%);
+      border-left:1px solid var(--border);
+      box-shadow:-20px 0 60px rgba(0,0,0,.45);
+      transform:translateX(100%);
+      transition:transform .25s ease;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+    }
+
+    .drawer.open{
+      transform:translateX(0);
+    }
+
+    .drawerHead{
+      padding:22px 18px 16px;
+      border-bottom:1px solid var(--border);
+      position:relative;
+    }
+
+    .drawerHead::after{
+      content:"";
+      position:absolute;
+      left:18px;
+      bottom:0;
+      width:140px;
+      height:3px;
+      border-radius:999px;
+      background:linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow:0 0 18px var(--clubGlow);
+    }
+
+    .drawerTitle{
+      font-size:28px;
+      line-height:1;
+      margin:0 0 8px;
+      text-transform:uppercase;
+    }
+
+    .drawerSub{
+      font-size:12px;
+      color:var(--muted);
+      text-transform:uppercase;
+      line-height:1.6;
+    }
+
+    .drawerTools{
+      display:grid;
+      grid-template-columns:1fr auto;
+      gap:10px;
+      padding:16px 18px;
+      border-bottom:1px solid var(--border);
+    }
+
+    .drawerBody{
+      padding:18px;
+      overflow:auto;
+      flex:1;
+    }
+
+    .drawerFoot{
+      padding:16px 18px 20px;
+      border-top:1px solid var(--border);
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      background:rgba(255,255,255,.02);
+    }
+
+    .miniSearch{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-height:50px;
+      padding:0 14px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      background:linear-gradient(180deg, var(--panel), var(--panel2));
+      box-shadow:var(--shadow2);
+    }
+
+    .miniSearch input{
+      flex:1;
+      min-width:0;
+      border:none;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      text-transform:uppercase;
+      font-size:13px;
+    }
+
+    .drawerList{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+
+    .candidateCard{
+      border:1px solid var(--border);
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025));
+      box-shadow:var(--shadow2);
+      padding:14px;
+      position:relative;
+      overflow:hidden;
+      transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+
+    .candidateCard:hover{
+      transform:translateY(-2px);
+      border-color:rgba(255,255,255,.18);
+      box-shadow:0 14px 30px rgba(0,0,0,.28), 0 0 16px var(--clubGlow);
+    }
+
+    .candidateTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      margin-bottom:10px;
+    }
+
+    .candidateName{
+      font-size:20px;
+      line-height:1.05;
+      margin:0;
+      text-transform:uppercase;
+    }
+
+    .candidateMeta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+
+    .candidateSelect{
+      width:20px;
+      height:20px;
+      accent-color:#ffffff;
+      cursor:pointer;
+      margin-top:2px;
+    }
+
+    .statusBar{
+      margin-top:10px;
+      min-height:18px;
+      color:var(--muted);
+      font-size:12px;
+      text-transform:uppercase;
+    }
+
+    .statusBar.ok{ color:var(--success); }
+    .statusBar.err{ color:var(--danger); }
+
+    .drawerEmpty{
+      border:1px dashed rgba(255,255,255,.14);
+      border-radius:18px;
+      padding:22px 14px;
+      text-align:center;
+      color:var(--muted);
+      background:rgba(255,255,255,.02);
+      text-transform:uppercase;
+    }
+
     @keyframes fadeUp{
       from{
         opacity:0;
@@ -533,10 +750,14 @@
       }
     }
 
+    @keyframes fadeIn{
+      from{ opacity:0; }
+      to{ opacity:1; }
+    }
+
     @media (max-width: 1100px){
       .playerGrid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
       .toolbar{ grid-template-columns:1fr 1fr; }
-      .ghostBtn{ grid-column:auto; }
     }
 
     @media (max-width: 700px){
@@ -548,6 +769,8 @@
       .pill, .ghostBtn, .searchWrap{ min-height:52px; }
       .playerCard{ min-height:165px; }
       h1{ font-size:34px; }
+      .drawerFoot{ grid-template-columns:1fr; }
+      .drawerTools{ grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -575,6 +798,8 @@
         <input id="searchInput" type="text" placeholder="Search players..." />
       </div>
       <div class="pill"><span id="playerCount">0 players</span></div>
+      <div class="ghostBtn accent" id="addPlayerBtn">Add Player</div>
+      <div class="ghostBtn success" id="createPlayerBtn">Create Player</div>
       <div class="ghostBtn" id="backBtn">Back To Teams</div>
       <div class="ghostBtn" id="refreshBtn">Refresh Roster</div>
     </div>
@@ -602,6 +827,35 @@
     </section>
   </div>
 
+  <div id="drawerOverlay" class="drawerOverlay"></div>
+
+  <aside id="addDrawer" class="drawer" aria-hidden="true">
+    <div class="drawerHead">
+      <h2 class="drawerTitle">Add Player</h2>
+      <div class="drawerSub" id="drawerSub">
+        Select players from this club who are not already on this team roster.
+      </div>
+      <div class="statusBar" id="drawerStatus"></div>
+    </div>
+
+    <div class="drawerTools">
+      <div class="miniSearch">
+        <div>⌕</div>
+        <input id="drawerSearchInput" type="text" placeholder="Search available players..." />
+      </div>
+      <div class="ghostBtn" id="loadCandidatesBtn">Load List</div>
+    </div>
+
+    <div class="drawerBody">
+      <div id="candidateList" class="drawerList"></div>
+    </div>
+
+    <div class="drawerFoot">
+      <div class="ghostBtn" id="closeDrawerBtn">Close</div>
+      <div class="ghostBtn accent" id="saveSelectedBtn">Add Selected</div>
+    </div>
+  </aside>
+
   <script>
     const state = {
       clubSlug: "default",
@@ -609,7 +863,11 @@
       coach: null,
       team: null,
       players: [],
-      filteredPlayers: []
+      filteredPlayers: [],
+      availablePlayers: [],
+      filteredAvailablePlayers: [],
+      selectedAvailableIds: new Set(),
+      candidatesLoaded: false
     };
 
     const els = {
@@ -620,10 +878,22 @@
       searchInput: document.getElementById("searchInput"),
       refreshBtn: document.getElementById("refreshBtn"),
       backBtn: document.getElementById("backBtn"),
+      addPlayerBtn: document.getElementById("addPlayerBtn"),
+      createPlayerBtn: document.getElementById("createPlayerBtn"),
       playerGrid: document.getElementById("playerGrid"),
       stateLoading: document.getElementById("stateLoading"),
       stateError: document.getElementById("stateError"),
-      stateEmpty: document.getElementById("stateEmpty")
+      stateEmpty: document.getElementById("stateEmpty"),
+
+      drawerOverlay: document.getElementById("drawerOverlay"),
+      addDrawer: document.getElementById("addDrawer"),
+      drawerSub: document.getElementById("drawerSub"),
+      drawerStatus: document.getElementById("drawerStatus"),
+      drawerSearchInput: document.getElementById("drawerSearchInput"),
+      candidateList: document.getElementById("candidateList"),
+      loadCandidatesBtn: document.getElementById("loadCandidatesBtn"),
+      closeDrawerBtn: document.getElementById("closeDrawerBtn"),
+      saveSelectedBtn: document.getElementById("saveSelectedBtn")
     };
 
     function norm(v){ return String(v ?? "").trim(); }
@@ -694,20 +964,44 @@
       };
     }
 
+    function readMultiRefIds(value){
+      if (!value) return [];
+      if (Array.isArray(value)) {
+        return value.map(v => {
+          if (typeof v === "string") return norm(v);
+          return norm(v?._id || v?.id || v?.teamId || v?.value);
+        }).filter(Boolean);
+      }
+      if (typeof value === "string") {
+        return value.split(",").map(v => norm(v)).filter(Boolean);
+      }
+      if (typeof value === "object") {
+        const one = norm(value?._id || value?.id || value?.teamId || value?.value);
+        return one ? [one] : [];
+      }
+      return [];
+    }
+
     function mapPlayer(player){
+      const fullName =
+        norm(player?.playerName) ||
+        norm(player?.fullName) ||
+        norm(`${player?.firstName || ""} ${player?.lastName || ""}`) ||
+        norm(player?.name) ||
+        "Unnamed Player";
+
+      const teamIds = readMultiRefIds(player?.teamId);
+
       return {
         _id: norm(player?._id || player?.id || player?.playerId),
         playerId: norm(player?.playerId || player?._id || player?.id),
-        name:
-          norm(player?.playerName) ||
-          norm(player?.fullName) ||
-          norm(`${player?.firstName || ""} ${player?.lastName || ""}`) ||
-          norm(player?.name) ||
-          "Unnamed Player",
-        teamId: norm(player?.teamId || ""),
+        name: fullName,
+        teamId: teamIds[0] || "",
+        teamIds,
         jersey: norm(player?.jerseyNumber || player?.number || ""),
         position: norm(player?.position || ""),
         birthYear: norm(player?.birthYear || player?.gradYear || ""),
+        clubSlug: norm(player?.clubSlug || ""),
         raw: player || {}
       };
     }
@@ -775,6 +1069,7 @@
         return `
           <article class="playerCard" data-player-id="${escapeHtml(player.playerId)}">
             <div class="playerTop">
+              <div></div>
               <div class="playerArrow">→</div>
             </div>
 
@@ -824,6 +1119,148 @@
       window.parent.postMessage({ type: "REQUEST_ROSTER_DATA" }, "*");
     }
 
+    function openAddDrawer(){
+      els.drawerOverlay.classList.add("open");
+      els.addDrawer.classList.add("open");
+      els.addDrawer.setAttribute("aria-hidden", "false");
+      els.drawerSub.textContent = `Select players from ${state.clubSlug || "this club"} who are not already on ${state.team?.title || "this team"}.`;
+      setDrawerStatus("", "");
+      if (!state.candidatesLoaded) requestAvailablePlayers();
+    }
+
+    function closeAddDrawer(){
+      els.drawerOverlay.classList.remove("open");
+      els.addDrawer.classList.remove("open");
+      els.addDrawer.setAttribute("aria-hidden", "true");
+    }
+
+    function setDrawerStatus(msg, mode){
+      els.drawerStatus.textContent = msg || "";
+      els.drawerStatus.className = "statusBar" + (mode ? ` ${mode}` : "");
+    }
+
+    function requestAvailablePlayers(){
+      setDrawerStatus("Loading available players...", "");
+      window.parent.postMessage({
+        type: "REQUEST_AVAILABLE_PLAYERS",
+        clubSlug: state.clubSlug || "",
+        teamId: state.team?.teamId || "",
+        rosterPlayerIds: state.players.map(p => p.playerId || p._id).filter(Boolean)
+      }, "*");
+    }
+
+    function renderAvailablePlayers(){
+      const q = lower(els.drawerSearchInput.value);
+
+      state.filteredAvailablePlayers = state.availablePlayers.filter(p => {
+        if (!q) return true;
+        const hay = `${p.name} ${p.playerId} ${p.position} ${p.jersey} ${p.birthYear}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!state.availablePlayers.length){
+        els.candidateList.innerHTML = `
+          <div class="drawerEmpty">
+            <strong>No players available</strong><br/>
+            Everyone in this club may already be on the roster, or Wix has not returned the list yet.
+          </div>
+        `;
+        return;
+      }
+
+      if (!state.filteredAvailablePlayers.length){
+        els.candidateList.innerHTML = `
+          <div class="drawerEmpty">
+            <strong>No matching players</strong><br/>
+            Try a different search.
+          </div>
+        `;
+        return;
+      }
+
+      els.candidateList.innerHTML = state.filteredAvailablePlayers.map(player => {
+        const id = player.playerId || player._id || "";
+        const checked = state.selectedAvailableIds.has(id) ? "checked" : "";
+
+        const meta = [
+          player.jersey ? `#${player.jersey}` : "",
+          player.position,
+          player.birthYear,
+          player.playerId ? `ID ${player.playerId}` : ""
+        ].filter(Boolean);
+
+        return `
+          <div class="candidateCard" data-candidate-id="${escapeHtml(id)}">
+            <div class="candidateTop">
+              <div>
+                <h3 class="candidateName">${escapeHtml(player.name)}</h3>
+                <div class="candidateMeta">
+                  ${meta.map(m => `<div class="metaPill">${escapeHtml(m)}</div>`).join("")}
+                </div>
+              </div>
+              <input class="candidateSelect" type="checkbox" data-candidate-check="${escapeHtml(id)}" ${checked} />
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      [...els.candidateList.querySelectorAll("[data-candidate-check]")].forEach(input => {
+        input.addEventListener("change", () => {
+          const id = input.getAttribute("data-candidate-check") || "";
+          if (!id) return;
+          if (input.checked) state.selectedAvailableIds.add(id);
+          else state.selectedAvailableIds.delete(id);
+          updateSaveButtonText();
+        });
+      });
+
+      [...els.candidateList.querySelectorAll(".candidateCard")].forEach(card => {
+        card.addEventListener("click", (e) => {
+          if (e.target && e.target.matches('input[type="checkbox"]')) return;
+          const id = card.getAttribute("data-candidate-id") || "";
+          const input = els.candidateList.querySelector(`[data-candidate-check="${CSS.escape(id)}"]`);
+          if (!input) return;
+          input.checked = !input.checked;
+          input.dispatchEvent(new Event("change"));
+        });
+      });
+
+      updateSaveButtonText();
+    }
+
+    function updateSaveButtonText(){
+      const count = state.selectedAvailableIds.size;
+      els.saveSelectedBtn.textContent = count ? `Add Selected (${count})` : "Add Selected";
+    }
+
+    function saveSelectedPlayers(){
+      const ids = [...state.selectedAvailableIds].filter(Boolean);
+      if (!ids.length){
+        setDrawerStatus("Select at least one player.", "err");
+        return;
+      }
+
+      setDrawerStatus("Saving selected players...", "");
+
+      window.parent.postMessage({
+        type: "ADD_PLAYERS_TO_TEAM",
+        teamId: state.team?.teamId || "",
+        teamName: state.team?.title || "",
+        clubSlug: state.clubSlug || "",
+        playerIds: ids
+      }, "*");
+    }
+
+    function goToCreatePlayer(){
+      window.parent.postMessage({
+        type: "GO_TO_CREATE_PLAYER",
+        url: "/players-coaches",
+        clubSlug: state.clubSlug || "",
+        teamId: state.team?.teamId || "",
+        teamName: state.team?.title || ""
+      }, "*");
+    }
+
     window.addEventListener("message", (event) => {
       const data = event.data || {};
       if (!data || typeof data !== "object") return;
@@ -851,6 +1288,42 @@
         return;
       }
 
+      if (data.type === "AVAILABLE_PLAYERS_DATA") {
+        state.availablePlayers = uniqueById((data.players || []).map(mapPlayer)).filter(p => {
+          const currentTeamId = state.team?.teamId || "";
+          const inCurrentRoster = state.players.some(r => (r.playerId || r._id) === (p.playerId || p._id));
+          const alreadyOnTeam = p.teamIds.includes(currentTeamId);
+          return !inCurrentRoster && !alreadyOnTeam;
+        });
+
+        state.selectedAvailableIds = new Set();
+        state.candidatesLoaded = true;
+
+        if (state.availablePlayers.length) {
+          setDrawerStatus(`${state.availablePlayers.length} available player${state.availablePlayers.length === 1 ? "" : "s"} loaded.`, "ok");
+        } else {
+          setDrawerStatus("No available players found for this team.", "");
+        }
+
+        renderAvailablePlayers();
+        return;
+      }
+
+      if (data.type === "ADD_PLAYERS_SUCCESS") {
+        const addedCount = Array.isArray(data.playerIds) ? data.playerIds.length : state.selectedAvailableIds.size;
+        setDrawerStatus(`${addedCount} player${addedCount === 1 ? "" : "s"} added successfully.`, "ok");
+        state.selectedAvailableIds = new Set();
+        updateSaveButtonText();
+        requestData();
+        requestAvailablePlayers();
+        return;
+      }
+
+      if (data.type === "ADD_PLAYERS_ERROR") {
+        setDrawerStatus(data.message || "Unable to add players.", "err");
+        return;
+      }
+
       if (data.type === "APPLY_THEME") {
         state.theme = data.theme || {};
         applyTheme(state.theme);
@@ -859,6 +1332,7 @@
     });
 
     els.searchInput.addEventListener("input", renderPlayers);
+    els.drawerSearchInput.addEventListener("input", renderAvailablePlayers);
 
     els.refreshBtn.addEventListener("click", () => {
       setView("loading");
@@ -866,6 +1340,12 @@
     });
 
     els.backBtn.addEventListener("click", goBack);
+    els.addPlayerBtn.addEventListener("click", openAddDrawer);
+    els.createPlayerBtn.addEventListener("click", goToCreatePlayer);
+    els.closeDrawerBtn.addEventListener("click", closeAddDrawer);
+    els.drawerOverlay.addEventListener("click", closeAddDrawer);
+    els.loadCandidatesBtn.addEventListener("click", requestAvailablePlayers);
+    els.saveSelectedBtn.addEventListener("click", saveSelectedPlayers);
 
     applyTheme({});
     setView("loading");
